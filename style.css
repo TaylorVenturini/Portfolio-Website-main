@@ -747,3 +747,44 @@ min-width: 0;
   bottom: 20px;
   cursor: pointer;
 }
+
+/* ========================================
+   SPECIFIC STYLES FOR WEEKS 11 + 12 (UNREAL)
+======================================== */
+
+/* The walkthrough video fills the width of the page */
+.video-section video {
+  display: block;
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  background: black;
+}
+
+/* Short write-up under the video */
+.project-text {
+  max-width: 750px;
+  margin: 40px auto;
+}
+
+/* Stills in a grid: 2 across on big screens */
+.stills {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 25px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.stills img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+}
+
+@media (max-width: 500px) {
+  .stills {
+    grid-template-columns: 1fr;
+  }
+}
