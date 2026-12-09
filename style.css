@@ -788,3 +788,34 @@ min-width: 0;
     grid-template-columns: 1fr;
   }
 }
+
+
+/* ========================================
+   SPECIFIC STYLES FOR WEEK 13 (INTERACTIVE FLOCK)
+======================================== */
+
+/* The interactive p5.js canvas fills the page width */
+.flock-holder {
+  max-width: 1200px;
+  margin: 0 auto 40px auto;
+  background: black;
+}
+
+.flock-holder canvas {
+  display: block;
+  width: 100% !important;
+  height: auto !important;
+}
+
+#cam-button {
+  font-family: inherit;
+  font-size: 16px;
+  padding: 6px 10px;
+  border: 1px solid black;
+  background: white;
+}
+
+#cam-button:hover {
+  background: black;
+  color: white;
+}

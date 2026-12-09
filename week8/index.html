@@ -2,13 +2,117 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
- <link rel="stylesheet" href="style.css">
-  <title>Our Shared Color</title>
-
-  <script src="https://cdn.jsdelivr.net/npm/p5@1.11.10/lib/p5.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/p5.party@latest/dist/p5.party.js"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Week 8: Tay's Arcade · Code as Nature</title>
+  <link rel="stylesheet" href="arcade.css">
 </head>
+
 <body>
-  <script src="sketch.js"></script>
+
+  <h1 class="arcade-sign">TAYS ARCADE</h1>
+  <p class="arcade-sub">week 8 multiplayer   insert friends to play</p>
+
+  <div class="icon-strip"><div data-icon="heart"></div><div data-icon="joystick"></div><div data-icon="skull"></div><div data-icon="boom"></div><div data-icon="coin"></div><div data-icon="star"></div><div data-icon="bomb"></div><div data-icon="rock"></div></div>
+
+  <!-- ========================================
+       THE CABINETS
+       Each one links to a multiplayer p5.party game.
+  ======================================== -->
+  <main class="cabinets">
+
+    <a class="machine" href="jewel/index.html">
+      <div class="cabinet c-jewel">
+        <div class="cab-top"><span>JEWEL</span></div>
+        <div class="cab-screen">
+          <div class="screen">
+            <div data-icon="gem"></div>
+            <div class="screen-text">PRESS<br>START</div>
+          </div>
+        </div>
+        <div class="cab-panel"><span class="stick"></span><span class="buttons"><i></i><i></i><i></i></span></div>
+        <div class="cab-base"><div class="coin-door"><span class="slot"></span><span class="coin-btn"></span></div></div>
+      </div>
+      <p class="blurb">color one shared gemstone together</p>
+    </a>
+
+    <a class="machine" href="soap/index.html">
+      <div class="cabinet c-soap">
+        <div class="cab-top"><span>SOAP</span></div>
+        <div class="cab-screen">
+          <div class="screen">
+            <div data-icon="bubble"></div>
+            <div class="screen-text">PRESS<br>START</div>
+          </div>
+        </div>
+        <div class="cab-panel"><span class="stick"></span><span class="buttons"><i></i><i></i><i></i></span></div>
+        <div class="cab-base"><div class="coin-door"><span class="slot"></span><span class="coin-btn"></span></div></div>
+      </div>
+      <p class="blurb">one soaps everyone scrubs</p>
+    </a>
+
+    <a class="machine" href="d12/index.html">
+      <div class="cabinet c-d12">
+        <div class="cab-top"><span>D12</span></div>
+        <div class="cab-screen">
+          <div class="screen">
+            <div data-icon="kid"></div>
+            <div class="screen-text">PRESS<br>START</div>
+          </div>
+        </div>
+        <div class="cab-panel"><span class="stick"></span><span class="buttons"><i></i><i></i><i></i></span></div>
+        <div class="cab-base"><div class="coin-door"><span class="slot"></span><span class="coin-btn"></span></div></div>
+      </div>
+      <p class="blurb">wander a tiny pixel world together</p>
+    </a>
+
+    <a class="machine" href="frogs/index.html">
+      <div class="cabinet c-frogs">
+        <div class="cab-top"><span>FROGS</span></div>
+        <div class="cab-screen">
+          <div class="screen">
+            <div data-icon="frog"></div>
+            <div class="screen-text">PRESS<br>START</div>
+          </div>
+        </div>
+        <div class="cab-panel"><span class="stick"></span><span class="buttons"><i></i><i></i><i></i></span></div>
+        <div class="cab-base"><div class="coin-door"><span class="slot"></span><span class="coin-btn"></span></div></div>
+      </div>
+      <p class="blurb">two frogs race the traffic</p>
+    </a>
+
+    <a class="machine" href="rocks/index.html">
+      <div class="cabinet c-rocks">
+        <div class="cab-top"><span>ROCKS</span></div>
+        <div class="cab-screen">
+          <div class="screen">
+            <div data-icon="ship"></div>
+            <div class="screen-text">PRESS<br>START</div>
+          </div>
+        </div>
+        <div class="cab-panel"><span class="stick"></span><span class="buttons"><i></i><i></i><i></i></span></div>
+        <div class="cab-base"><div class="coin-door"><span class="slot"></span><span class="coin-btn"></span></div></div>
+      </div>
+      <p class="blurb">fly together and blast the rocks</p>
+    </a>
+
+  </main>
+
+  <footer class="lobby-footer">
+    <p>
+      <a href="../index.html">[ RETURN HOME ]</a>
+      &nbsp;&nbsp;
+      <a href="../week7/index.html">[ PREVIOUS WEEK ]</a>
+      &nbsp;&nbsp;
+      <a href="../week9/index.html">[ NEXT WEEK ]</a>
+    </p>
+    <p class="credit">
+      Multiplayer with p5.party. SOAP, D12, FROGS and ROCKS are adapted from the
+      p5.party example games by Justin Bakse and contributors (p5party.org).
+      Arcade Classic font by Koen Hachmang.
+    </p>
+  </footer>
+
+  <script src="arcade-bg.js"></script>
+  <script src="pixels.js"></script>
 </body>
 </html>

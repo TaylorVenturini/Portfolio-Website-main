@@ -1,9 +1,72 @@
-<!DOCTYPE html>
-<html>
+<!doctype html>
+<html lang="en">
 <head>
   <meta charset="UTF-8">
-  <script>
-    window.location.replace("../404.html");
-  </script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>Week 13: Windows, The Idealized Self · Code as Nature</title>
+
+  <link rel="stylesheet" href="../style.css">
+
+  <script src="https://cdn.jsdelivr.net/npm/p5@1.11.10/lib/p5.min.js"></script>
+  <script src="sketch.js" defer></script>
 </head>
+
+<body>
+  <header>
+    <h1>Week 13: Windows, The Idealized Self</h1>
+    <p>✰ approach → scatter → regroup ✰</p>
+  </header>
+
+  <main id="week13">
+
+    <!-- ========================================
+         THE TOUCHDESIGNER VERSION (recording)
+    ======================================== -->
+    <section class="video-section">
+      <video src="flocking.mp4" poster="poster.jpg" controls autoplay muted loop playsinline></video>
+    </section>
+
+    <section class="project-text">
+      <p>
+        Cursor symbols flock across the screen, chasing an idealized digital self
+        that is always moving out of reach. Built in TouchDesigner with POPs:
+        thousands of cursors follow the rules of flocking, and a webcam with
+        MediaPipe person segmentation lets visitors disturb them. From far away
+        the cursors are drawn toward you; up close they scatter; when you leave,
+        they slowly regroup.
+      </p>
+      <p>
+        A study for <em>Windows: The Idealized Self</em>, part of my proposed
+        exhibition <em>Fleeting Memories</em>, where the flock would be projected
+        across suspended window frames and heat-formed acrylic.
+      </p>
+    </section>
+
+    <!-- ========================================
+         TRY IT: the same idea, live in the browser
+    ======================================== -->
+    <section class="project-text">
+      <h2>Try it</h2>
+      <p>
+        This is a web version you can play with. Turn on your camera and step
+        in front of it, or just move your mouse over the flock.
+        The camera image is processed on your own device and is never uploaded.
+      </p>
+      <button id="cam-button" type="button">[ TURN ON CAMERA ]</button>
+    </section>
+
+    <section id="flock-holder" class="flock-holder"></section>
+
+  </main>
+
+  <nav class="page-nav" aria-label="Page navigation">
+    <a href="../index.html">[ RETURN HOME ]</a>
+    <a href="../week12/index.html">[ PREVIOUS WEEK ]</a>
+  </nav>
+
+  <footer>
+    <p>Code as Nature · Fall 2026</p>
+  </footer>
+</body>
 </html>

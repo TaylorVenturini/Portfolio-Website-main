@@ -1,0 +1,400 @@
+/* ========================================
+   TAY'S ARCADE (WEEK 8)
+   Retro arcade styles for the lobby and the game pages.
+======================================== */
+
+/* The Arcade Classic font (freeware by Koen Hachmang) */
+@font-face {
+  font-family: "Arcade Classic";
+  src: url("fonts/ArcadeClassic.ttf") format("truetype");
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: #07020f;
+  color: white;
+  font-family: "Arcade Classic", "Courier New", monospace;
+  text-transform: uppercase;
+  text-align: center;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* neon skyline background, drawn by arcade-bg.js */
+#bg {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+}
+
+/* pixel icons, drawn by pixels.js */
+.pixel svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  shape-rendering: crispEdges;
+}
+
+
+/* ========================================
+   LOBBY
+======================================== */
+
+.arcade-sign {
+  margin: 0;
+  padding: 44px 20px 4px;
+  font-size: clamp(54px, 10vw, 120px);
+  font-weight: normal;
+  letter-spacing: 4px;
+  color: #fff;
+  text-shadow:
+    4px 4px 0 #ff2fb0,
+    8px 8px 0 #3b1bff,
+    0 0 30px #ff2fb0;
+}
+
+.arcade-sub {
+  margin: 4px 0 20px;
+  font-size: 26px;
+  color: #3ff0ff;
+  text-shadow: 0 0 8px #3ff0ff;
+}
+
+/* row of bobbing pixel icons */
+.icon-strip {
+  display: flex;
+  justify-content: center;
+  gap: 22px;
+  margin: 0 0 34px;
+}
+
+.icon-strip .pixel {
+  width: 46px;
+  height: 46px;
+  filter: drop-shadow(0 0 6px rgba(255, 255, 255, 0.35));
+  animation: bob 1.6s steps(2) infinite;
+}
+
+.icon-strip .pixel:nth-child(even) {
+  animation-delay: 0.8s;
+}
+
+@keyframes bob {
+  50% { transform: translateY(-8px); }
+}
+
+.cabinets {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 36px 40px;
+  padding: 0 20px 50px;
+}
+
+
+/* ---------- one flat cartoon arcade cabinet ---------- */
+
+.machine {
+  width: 210px;
+  transition: transform 0.15s;
+}
+
+.machine:hover {
+  transform: translateY(-10px);
+}
+
+.cabinet {
+  /* each game sets its own colors below */
+  --side: #2f4ab0;  /* the lighter outer frame */
+  --body: #1d2f80;  /* the darker inset panels */
+  --glow: #3ff0ff;
+  filter: drop-shadow(0 0 14px var(--glow));
+}
+
+.machine:hover .cabinet {
+  filter: drop-shadow(0 0 26px var(--glow));
+}
+
+/* top: the marquee */
+.cab-top {
+  padding: 10px 10px 0;
+  background: var(--side);
+  border-radius: 14px 14px 0 0;
+}
+
+.cab-top span {
+  display: block;
+  padding: 12px 4px 8px;
+  font-size: 38px;
+  color: white;
+  background: var(--body);
+  border-radius: 8px 8px 0 0;
+}
+
+/* middle: the screen */
+.cab-screen {
+  padding: 12px 14px 14px;
+  background: var(--side);
+}
+
+.screen {
+  position: relative;
+  height: 160px;
+  overflow: hidden;
+  border: 9px solid #111;
+  border-radius: 14px;
+  background: linear-gradient(160deg, #a5e3ff, #5bbcf5 70%);
+}
+
+/* glossy screen shine */
+.screen::before {
+  content: "";
+  position: absolute;
+  top: -40%;
+  left: -30%;
+  width: 90%;
+  height: 120%;
+  background: rgba(255, 255, 255, 0.22);
+  transform: rotate(25deg);
+}
+
+/* thin scanlines */
+.screen::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(rgba(0, 0, 0, 0.06) 0 2px, transparent 2px 4px);
+}
+
+.screen .pixel {
+  position: absolute;
+  top: 12px;
+  left: 50%;
+  width: 50px;
+  height: 50px;
+  margin-left: -25px;
+}
+
+.screen-text {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 12px;
+  font-size: 28px;
+  line-height: 0.9;
+  color: #1d3a9e;
+}
+
+.machine:hover .screen-text {
+  animation: blink 0.6s steps(1) infinite;
+}
+
+@keyframes blink {
+  50% { opacity: 0; }
+}
+
+/* the control panel sticks out wider */
+.cab-panel {
+  position: relative;
+  height: 54px;
+  margin: 0 -12px;
+  background: var(--side);
+  clip-path: polygon(6% 0, 94% 0, 100% 100%, 0 100%);
+  border-bottom: 8px solid var(--body);
+}
+
+.stick {
+  position: absolute;
+  left: 38px;
+  bottom: 8px;
+  width: 8px;
+  height: 26px;
+  background: #222;
+  border-radius: 4px;
+}
+
+.stick::before {
+  content: "";
+  position: absolute;
+  top: -14px;
+  left: -10px;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #ff8a8a, #e8323c 45%, #a3141d);
+}
+
+.stick::after {
+  content: "";
+  position: absolute;
+  bottom: -4px;
+  left: -14px;
+  width: 36px;
+  height: 10px;
+  border-radius: 50%;
+  background: #b51f28;
+}
+
+.buttons {
+  position: absolute;
+  right: 28px;
+  bottom: 14px;
+  display: flex;
+  gap: 8px;
+}
+
+.buttons i {
+  width: 22px;
+  height: 14px;
+  border-radius: 50%;
+  background: #e8323c;
+  box-shadow: 0 4px 0 #8f1018;
+}
+
+/* bottom: the coin door */
+.cab-base {
+  padding: 18px 26px 22px;
+  background: var(--side);
+}
+
+.coin-door {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  width: 80px;
+  height: 80px;
+  margin: 0 auto;
+  border: 5px solid #111;
+  border-radius: 8px;
+  background: var(--body);
+}
+
+.coin-door .slot {
+  width: 10px;
+  height: 26px;
+  border-radius: 3px;
+  background: #e8323c;
+  box-shadow: 0 0 0 3px #111;
+}
+
+.coin-door .coin-btn {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #e8323c;
+  box-shadow: 0 0 0 3px #111;
+}
+
+/* caption under each machine */
+.blurb {
+  margin: 14px 0 0;
+  font-size: 18px;
+  line-height: 1.1;
+  color: #e9e3ff;
+}
+
+
+/* ---------- each game's cabinet colors ---------- */
+
+.c-jewel { --side: #7a3fd0; --body: #4b1f94; --glow: #b36bff; }
+.c-soap  { --side: #e0479e; --body: #9c1f68; --glow: #ff6fc4; }
+.c-d12   { --side: #2f4ab0; --body: #1d2f80; --glow: #4f7bff; }
+.c-frogs { --side: #2a9e5c; --body: #17663a; --glow: #5dff9c; }
+.c-rocks { --side: #1f8fb0; --body: #125c75; --glow: #3ff0ff; }
+
+
+/* ---------- footer ---------- */
+
+.lobby-footer {
+  padding: 10px 20px 50px;
+  font-size: 20px;
+  color: #b9a8ff;
+}
+
+.lobby-footer a {
+  color: #3ff0ff;
+}
+
+.lobby-footer a:hover {
+  text-shadow: 0 0 8px #3ff0ff;
+}
+
+.credit {
+  font-family: "Courier New", monospace;
+  text-transform: none;
+  font-size: 12px;
+  color: #8a7fb3;
+}
+
+
+/* ========================================
+   GAME PAGES
+======================================== */
+
+.game-page {
+  padding-bottom: 60px;
+}
+
+.back {
+  position: absolute;
+  top: 18px;
+  left: 20px;
+  font-size: 22px;
+  color: #3ff0ff;
+  text-shadow: 0 0 6px #3ff0ff;
+}
+
+.back:hover {
+  color: white;
+}
+
+.game-title {
+  margin: 0;
+  padding: 50px 20px 6px;
+  font-size: 76px;
+  font-weight: normal;
+  color: #fff;
+  text-shadow: 4px 4px 0 #ff2fb0, 8px 8px 0 #3b1bff;
+}
+
+.how {
+  max-width: 640px;
+  margin: 6px auto;
+  font-size: 22px;
+  color: #e9e3ff;
+}
+
+.how.small {
+  font-size: 18px;
+  color: #b9a8ff;
+}
+
+.game-page main {
+  display: flex;
+  justify-content: center;
+  margin-top: 24px;
+}
+
+/* keep every game canvas centered under its title (but not the background) */
+.game-page canvas:not(#bg) {
+  display: block;
+  margin: 24px auto;
+  box-shadow: 0 0 30px rgba(255, 47, 176, 0.5);
+}
+
+/* the d12 chat box shouldn't shout */
+.game-page input {
+  text-transform: none;
+}
