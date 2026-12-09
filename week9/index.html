@@ -1,9 +1,113 @@
-<!DOCTYPE html>
-<html>
+<!doctype html>
+<html lang="en">
 <head>
   <meta charset="UTF-8">
-  <script>
-    window.location.replace("../404.html");
-  </script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>Week 9: Bite Back · Code as Nature</title>
+
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="style.css">
+
+  <!-- model-viewer shows 3D models (.glb) right on the page -->
+  <script type="module" src="https://cdn.jsdelivr.net/npm/@google/model-viewer@4/dist/model-viewer.min.js"></script>
 </head>
+
+<body>
+  <header>
+    <h1>Week 9: Bite Back</h1>
+    <p>✰ Black Gooey Universe ✰</p>
+  </header>
+
+  <main id="week9">
+
+    <!-- ========================================
+         THE POSTER
+    ======================================== -->
+    <section class="poster">
+      <img src="poster.jpg" alt="BITE BACK: a punk gig poster collage of a sleeping woman overlaid with a glowing X-ray jaw, a cursive scribble, dental tools and a 1.50 price tag">
+    </section>
+
+    <!-- ========================================
+         ABOUT THE PROJECT
+    ======================================== -->
+    <section class="project-text">
+      <p>
+        <em>Bite Back</em> is a punk gig poster made in Fuser, a node-based AI canvas.
+        I collected six reference images (teeth, X-rays, dental tools, a collage, a
+        portrait and two soft, bleeding color studies) and wired them into a Claude
+        Chat node set up as a prompt writer. It studied the references and wrote one
+        prompt, which I sent to a Gemini image node to make the final poster.
+      </p>
+      <p>
+        This week we read about the interface: American Artist's <em>Black Gooey
+        Universe</em>, Legacy Russell's <em>Glitch Feminism</em> and Donna Haraway's
+        "A Cyborg Manifesto." Instead of hiding the AI behind one clean text box, the
+        Fuser canvas shows every wire and step, so the process is part of the work.
+        The poster is a body read by machines (X-rays, scans, a price tag) and
+        interrupted by glitch, and its message is a refusal: bite back.
+      </p>
+    </section>
+
+    <!-- ========================================
+         THE TOOTH (3D)
+    ======================================== -->
+    <section class="process">
+      <h2>The tooth</h2>
+      <model-viewer class="tooth"
+        src="tooth.glb"
+        alt="A 3D model of a tooth engraved with ornate flower and scroll patterns"
+        camera-controls
+        auto-rotate
+        rotation-per-second="20deg"
+        shadow-intensity="1"
+        exposure="1.1"
+        environment-image="neutral"
+        touch-action="pan-y">
+      </model-viewer>
+      <p class="hint">drag to turn it · scroll to zoom</p>
+    </section>
+
+    <!-- ========================================
+         THE PROCESS
+    ======================================== -->
+    <section class="process">
+      <h2>The flow</h2>
+      <ol class="pipeline">
+        <li><span>01</span> six reference images</li>
+        <li class="arrow">→</li>
+        <li><span>02</span> Claude Chat writes the prompt</li>
+        <li class="arrow">→</li>
+        <li><span>03</span> Gemini Image makes the poster</li>
+      </ol>
+      <img class="canvas" src="canvas.jpg" alt="The Fuser canvas: six reference images wired into a Claude Chat node, which feeds a Gemini Image node">
+    </section>
+
+    <!-- ========================================
+         REFERENCES
+    ======================================== -->
+    <section class="process">
+      <h2>References</h2>
+      <div class="refs">
+        <figure><img src="refs/ref1-teeth-chart.jpg" alt="A chart of colorful glowing teeth"><figcaption>teeth chart (SarangTooth.com)</figcaption></figure>
+        <figure><img src="refs/ref2-these-memories.jpg" alt="A collage of a mouth full of faces with a THESE MEMORIES MAKE ME SMILE license plate"><figcaption>these memories</figcaption></figure>
+        <figure><img src="refs/ref3-portrait.jpg" alt="A portrait of a woman with a looping white line drawing over her face"><figcaption>look at it from your own angle</figcaption></figure>
+        <figure><img src="refs/ref4-dental-sheet.jpg" alt="A black and white sheet of teeth, skulls, X-rays and dental tools"><figcaption>dental sheet</figcaption></figure>
+        <figure><img src="refs/ref5-membrane.jpg" alt="Soft red, pink and yellow translucent membrane shapes"><figcaption>membranes</figcaption></figure>
+        <figure><img src="refs/ref6-watercolor-glitch.jpg" alt="Pastel watercolor stripes with an iridescent bleeding edge"><figcaption>watercolor glitch</figcaption></figure>
+      </div>
+    </section>
+
+  </main>
+
+  <nav class="page-nav" aria-label="Page navigation">
+    <a href="../index.html">[ RETURN HOME ]</a>
+    <a href="../week8/index.html">[ PREVIOUS WEEK ]</a>
+    <a href="../week10/index.html">[ NEXT WEEK ]</a>
+  </nav>
+
+  <footer>
+    <p>Code as Nature · Fall 2026</p>
+  </footer>
+</body>
 </html>

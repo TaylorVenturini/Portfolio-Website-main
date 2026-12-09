@@ -1,0 +1,102 @@
+/* ========================================
+   WEEK 9: BITE BACK
+======================================== */
+
+/* the poster, big and centered */
+.poster {
+  display: flex;
+  justify-content: center;
+  margin: 30px auto;
+}
+
+.poster img {
+  width: min(560px, 92vw);
+  height: auto;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+}
+
+.process {
+  max-width: 900px;
+  margin: 50px auto;
+  padding: 0 20px;
+  text-align: center;
+}
+
+.process h2 {
+  margin-bottom: 18px;
+}
+
+/* the three steps of the flow */
+.pipeline {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  margin: 0 0 24px;
+  padding: 0;
+  list-style: none;
+}
+
+.pipeline li {
+  padding: 10px 14px;
+  border: 1px solid #000;
+}
+
+.pipeline li.arrow {
+  border: none;
+  padding: 10px 0;
+}
+
+.pipeline span {
+  font-weight: bold;
+  margin-right: 6px;
+}
+
+.canvas {
+  width: 100%;
+  height: auto;
+  border: 1px solid #000;
+}
+
+/* grid of reference images */
+.refs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+
+.refs figure {
+  margin: 0;
+}
+
+.refs img {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  border: 1px solid #000;
+}
+
+.refs figcaption {
+  margin-top: 6px;
+  font-size: 14px;
+}
+
+@media (max-width: 600px) {
+  .refs {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* the 3D tooth */
+model-viewer.tooth {
+  width: 100%;
+  height: min(520px, 80vw);
+  background: radial-gradient(circle at 50% 40%, #2a2a2a, #000 75%);
+  border: 1px solid #000;
+}
+
+.hint {
+  margin-top: 8px;
+  font-size: 14px;
+}
